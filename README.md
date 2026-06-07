@@ -1,7 +1,5 @@
 # 1-Bit Full Adder Using Verilog
 
-## Overview
-
 This project implements a 1-bit Full Adder using Verilog HDL and verifies its functionality through behavioral simulation in Xilinx Vivado.
 
 A Full Adder is a combinational circuit that adds three binary inputs:
@@ -64,11 +62,76 @@ Cout = AB + BCin + ACin
 
 | File | Description |
 |--------|------------|
-| full_adder.v | Full Adder design |
-| full_adder_tb.v | Testbench |
+| fa.v | Full Adder design |
+| fa_tb.v | Testbench |
 | waveform.png | Simulation waveform |
 
 ---
+
+## Verilog Design Code
+
+```verilog
+module fa(
+    input A,
+    input B,
+    input Cin,
+    output Sum,
+    output Cout
+);
+
+assign Sum  = A ^ B ^ Cin;
+assign Cout = (A & B) | (B & Cin) | (A & Cin);
+
+endmodule
+```
+
+---
+
+## Testbench
+
+```verilog
+`timescale 1ns / 1ps
+
+module fa_tb;
+
+reg A;
+reg B;
+reg Cin;
+
+wire Sum;
+wire Cout;
+
+fa uut(
+    .A(A),
+    .B(B),
+    .Cin(Cin),
+    .Sum(Sum),
+    .Cout(Cout)
+);
+
+initial begin
+
+    A=0; B=0; Cin=0; #10;
+    A=0; B=0; Cin=1; #10;
+    A=0; B=1; Cin=0; #10;
+    A=0; B=1; Cin=1; #10;
+    A=1; B=0; Cin=0; #10;
+    A=1; B=0; Cin=1; #10;
+    A=1; B=1; Cin=0; #10;
+    A=1; B=1; Cin=1; #10;
+
+    $finish;
+
+end
+
+endmodule
+```
+
+---
+
+## Simulation Waveform
+
+![Waveform](waveform.png)
 
 ## Simulation Waveform
 
