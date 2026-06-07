@@ -128,11 +128,6 @@ endmodule
 ```
 
 ---
-
-## Simulation Waveform
-
-![Waveform](waveform.png)
-
 ## Simulation Waveform
 
 ![Waveform](waveform.png)
